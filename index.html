@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng Độ Thuần Thục</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <p class="eyebrow">THEO DÕI KỸ NĂNG</p>
+      <h1>BẢNG ĐỘ THUẦN THỤC</h1>
+      <p class="hero-copy">
+        Mỗi lần bạn luyện tập ngoài đời thực, bấm <strong>+1</strong> để tăng tiến độ. Khi đầy mốc kinh nghiệm, kỹ năng tự động lên level và mốc mới tăng <strong>1.5 lần</strong>.
+      </p>
+    </header>
+
+    <section class="panel form-panel">
+      <div class="panel-head">
+        <div>
+          <p class="section-label">THÊM KỸ NĂNG</p>
+          <h2>Kỹ Năng Mới</h2>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <label class="field">
+          <span>TÊN KỸ NĂNG</span>
+          <input id="skillName" type="text" placeholder="Ví dụ: Đấm Bao Cát">
+        </label>
+        <label class="field">
+          <span>KINH NGHIỆM BAN ĐẦU</span>
+          <input id="baseXp" type="number" min="10" step="10" value="100">
+        </label>
+      </div>
+
+      <div class="action-row">
+        <button id="addSkillBtn" class="primary-btn" type="button">THÊM KỸ NĂNG</button>
+        <button id="resetAllBtn" class="secondary-btn" type="button">RESET TẤT CẢ</button>
+      </div>
+    </section>
+
+    <section class="panel summary-panel">
+      <div class="summary-card">
+        <p class="summary-label">TỔNG KỸ NĂNG</p>
+        <strong id="skillCount" class="summary-value">0</strong>
+      </div>
+      <div class="summary-card">
+        <p class="summary-label">TỔNG LẦN LUYỆN</p>
+        <strong id="totalActions" class="summary-value">0</strong>
+      </div>
+      <div class="summary-card">
+        <p class="summary-label">HỆ SỐ LÊN CẤP</p>
+        <strong class="summary-value">x1.5</strong>
+      </div>
+    </section>
+
+    <main id="skillList" class="skill-list"></main>
+  </div>
+
+  <template id="skillCardTemplate">
+    <article class="panel skill-card">
+      <div class="skill-top">
+        <div>
+          <p class="skill-name"></p>
+          <p class="skill-meta">LEVEL <span class="skill-level"></span></p>
+        </div>
+        <button class="delete-btn" type="button" aria-label="Xóa kỹ năng">XÓA</button>
+      </div>
+
+      <div class="xp-row">
+        <strong class="xp-value"></strong>
+        <span class="xp-percent"></span>
+      </div>
+
+      <div class="progress-bar">
+        <div class="progress-fill"></div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <span class="info-label">LEVEL</span>
+          <strong class="info-number skill-level-box"></strong>
+        </div>
+        <div class="info-box">
+          <span class="info-label">MỐC TIẾP THEO</span>
+          <strong class="info-number skill-next-xp"></strong>
+        </div>
+        <div class="info-box">
+          <span class="info-label">TỔNG LẦN</span>
+          <strong class="info-number skill-actions"></strong>
+        </div>
+      </div>
+
+      <div class="button-row">
+        <button class="secondary-btn minus-btn" type="button">-1</button>
+        <button class="primary-btn gain-btn" type="button">+1</button>
+        <button class="secondary-btn gain-five-btn" type="button">+5</button>
+      </div>
+
+      <p class="level-up-note" hidden>LÊN LEVEL!</p>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
